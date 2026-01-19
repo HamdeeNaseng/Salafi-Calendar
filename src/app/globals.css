@@ -1,57 +1,62 @@
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Amiri:wght@400;700&display=swap');
 
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 @layer base {
   :root {
-    --background: 40 30% 97%;
-    --foreground: 160 60% 10%;
+    /* Reference: #FAF8F5 (Background) -> 36 29% 97% */
+    --background: 36 29% 97%;
+    /* Reference: #0A291F (Foreground/Text) -> 161 61% 10% */
+    --foreground: 161 61% 10%;
 
-    --card: 40 30% 99%;
-    --card-foreground: 160 60% 10%;
+    /* Cards: White or slightly off-white #FDFDFC -> 60 6% 99% */
+    --card: 0 0% 100%;
+    --card-foreground: 161 61% 10%;
 
-    --popover: 40 30% 99%;
-    --popover-foreground: 160 60% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 161 61% 10%;
 
+    /* Primary Green: #124937 -> 160 60% 18% */
     --primary: 160 60% 18%;
-    --primary-foreground: 40 30% 97%;
+    --primary-foreground: 36 29% 97%;
 
-    --secondary: 45 70% 52%;
-    --secondary-foreground: 160 60% 10%;
+    /* Secondary/Accent: #DAAF2F -> 45 68% 52% */
+    --secondary: 45 68% 52%;
+    --secondary-foreground: 161 61% 10%;
 
-    --muted: 40 20% 92%;
-    --muted-foreground: 160 20% 40%;
+    --muted: 161 22% 90%;
+    --muted-foreground: 161 22% 40%;
 
-    --accent: 45 70% 52%;
-    --accent-foreground: 160 60% 10%;
+    --accent: 45 68% 52%;
+    --accent-foreground: 161 61% 10%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 160 20% 85%;
-    --input: 160 20% 85%;
+    /* Border: #D1E0DB -> 161 22% 85% */
+    --border: 161 22% 85%;
+    --input: 161 22% 85%;
     --ring: 160 60% 18%;
 
     --radius: 0.75rem;
 
-    /* Custom Islamic theme colors */
+    /* Custom Islamic theme colors matching reference */
     --islamic-green: 160 60% 18%;
     --islamic-green-light: 160 40% 30%;
-    --islamic-gold: 45 70% 52%;
+    --islamic-gold: 45 68% 52%;
     --islamic-gold-light: 45 60% 70%;
-    --islamic-cream: 40 30% 97%;
+    --islamic-cream: 36 29% 97%;
     --islamic-sand: 35 25% 90%;
 
     /* Gradients */
+    /* Hero Gradient: #0F3D2E -> #1C5441 */
+    --gradient-hero: linear-gradient(180deg, hsl(161 61% 15%) 0%, hsl(161 50% 22%) 100%);
     --gradient-islamic: linear-gradient(135deg, hsl(160 60% 18%) 0%, hsl(160 40% 25%) 100%);
-    --gradient-gold: linear-gradient(135deg, hsl(45 70% 52%) 0%, hsl(45 60% 45%) 100%);
-    --gradient-hero: linear-gradient(180deg, hsl(160 60% 15%) 0%, hsl(160 50% 22%) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(45 68% 52%) 0%, hsl(45 60% 45%) 100%);
 
     /* Shadows */
-    --shadow-card: 0 4px 20px -4px hsl(160 60% 18% / 0.1);
-    --shadow-elevated: 0 8px 30px -8px hsl(160 60% 18% / 0.15);
+    --shadow-card: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-elevated: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
@@ -64,38 +69,38 @@
   }
 
   .dark {
-    --background: 160 50% 8%;
-    --foreground: 40 30% 95%;
+    --background: 161 61% 5%;
+    --foreground: 36 29% 97%;
 
-    --card: 160 45% 12%;
-    --card-foreground: 40 30% 95%;
+    --card: 161 61% 8%;
+    --card-foreground: 36 29% 97%;
 
-    --popover: 160 45% 12%;
-    --popover-foreground: 40 30% 95%;
+    --popover: 161 61% 8%;
+    --popover-foreground: 36 29% 97%;
 
-    --primary: 45 70% 52%;
-    --primary-foreground: 160 60% 10%;
+    --primary: 45 68% 52%;
+    --primary-foreground: 161 61% 10%;
 
-    --secondary: 160 40% 20%;
-    --secondary-foreground: 40 30% 95%;
+    --secondary: 160 60% 18%;
+    --secondary-foreground: 36 29% 97%;
 
-    --muted: 160 30% 18%;
-    --muted-foreground: 40 20% 65%;
+    --muted: 161 40% 15%;
+    --muted-foreground: 161 20% 65%;
 
-    --accent: 45 70% 52%;
-    --accent-foreground: 160 60% 10%;
+    --accent: 45 68% 52%;
+    --accent-foreground: 161 61% 10%;
 
     --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 160 30% 20%;
-    --input: 160 30% 20%;
-    --ring: 45 70% 52%;
+    --border: 161 30% 20%;
+    --input: 161 30% 20%;
+    --ring: 45 68% 52%;
 
     --islamic-green: 160 40% 25%;
     --islamic-green-light: 160 35% 35%;
 
-    --gradient-hero: linear-gradient(180deg, hsl(160 50% 6%) 0%, hsl(160 45% 12%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(161 61% 5%) 0%, hsl(161 50% 12%) 100%);
     --shadow-card: 0 4px 20px -4px hsl(0 0% 0% / 0.3);
     --shadow-elevated: 0 8px 30px -8px hsl(0 0% 0% / 0.4);
   }
@@ -121,9 +126,7 @@
   }
 
   .islamic-border {
-    border: 2px solid transparent;
-    background: linear-gradient(hsl(var(--card)), hsl(var(--card))) padding-box,
-                linear-gradient(135deg, hsl(var(--islamic-gold)), hsl(var(--islamic-green))) border-box;
+    border: 1px solid hsl(var(--border));
   }
 
   .text-gradient-gold {
@@ -152,16 +155,22 @@
   }
 
   @keyframes fadeIn {
-    from { opacity: 0; }
-    to { opacity: 1; }
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
   }
 
   @keyframes slideUp {
-    from { 
+    from {
       opacity: 0;
       transform: translateY(20px);
     }
-    to { 
+
+    to {
       opacity: 1;
       transform: translateY(0);
     }
@@ -172,6 +181,7 @@
       opacity: 0;
       transform: scale(0.95);
     }
+
     to {
       opacity: 1;
       transform: scale(1);

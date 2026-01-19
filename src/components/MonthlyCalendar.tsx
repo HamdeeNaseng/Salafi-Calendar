@@ -81,23 +81,25 @@ export function MonthlyCalendar() {
           </p>
         </div>
 
-        <Card className="max-w-4xl mx-auto shadow-elevated">
-          <CardHeader className="bg-primary text-primary-foreground rounded-t-lg p-3 sm:p-4 md:p-6">
-            <div className="flex items-center justify-between">
+        <Card className="max-w-4xl mx-auto shadow-sm border border-border rounded-xl overflow-hidden bg-card">
+          <CardHeader className="bg-primary text-primary-foreground p-4 sm:p-6 text-center relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-b from-white/10 to-transparent opacity-50" />
+            
+            <div className="relative z-10 flex items-center justify-between">
               <Button
                 variant="ghost"
                 size="icon"
                 onClick={handlePrevMonth}
-                className="text-primary-foreground hover:bg-primary-foreground/20 h-8 w-8 sm:h-10 sm:w-10"
+                className="text-primary-foreground hover:bg-primary-foreground/20 h-8 w-8 sm:h-10 sm:w-10 rounded-full"
               >
                 <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
               </Button>
               
-              <div className="text-center">
-                <CardTitle className="text-xl sm:text-2xl md:text-3xl font-bold">
-                  <span className="font-arabic text-islamic-gold">{monthInfo.arabic}</span>
+              <div className="flex flex-col items-center">
+                <CardTitle className="text-2xl sm:text-3xl md:text-4xl font-bold font-arabic text-islamic-gold mb-1">
+                  {monthInfo.arabic}
                 </CardTitle>
-                <p className="text-primary-foreground/80 mt-0.5 sm:mt-1 text-xs sm:text-sm md:text-base">
+                <p className="text-primary-foreground/90 text-sm sm:text-base font-medium">
                   {monthInfo.thai} {selectedYear} ฮ.ศ.
                 </p>
               </div>
@@ -106,7 +108,7 @@ export function MonthlyCalendar() {
                 variant="ghost"
                 size="icon"
                 onClick={handleNextMonth}
-                className="text-primary-foreground hover:bg-primary-foreground/20 h-8 w-8 sm:h-10 sm:w-10"
+                className="text-primary-foreground hover:bg-primary-foreground/20 h-8 w-8 sm:h-10 sm:w-10 rounded-full"
               >
                 <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
               </Button>

@@ -131,54 +131,27 @@ function CountdownTimer({ event }: { event: CountdownEvent }) {
   );
 
   return (
-    <Card className="overflow-hidden shadow-elevated hover:shadow-card transition-all duration-300 group">
-      {/* Gradient header */}
-      <div className={cn("h-1.5 sm:h-2 bg-gradient-to-r", event.gradient)} />
-      
-      <CardContent className="p-4 sm:p-6 md:p-8">
-        <div className="flex flex-col items-center">
-          {/* Icon */}
-          <div className={cn(
-            "p-3 sm:p-4 rounded-full bg-gradient-to-br mb-3 sm:mb-4 group-hover:scale-110 transition-transform duration-300",
-            event.gradient
-          )}>
-            <Icon className="h-6 w-6 sm:h-8 sm:w-8 text-primary-foreground" />
-          </div>
-
-          {/* Event name */}
-          <h3 className="font-arabic text-xl sm:text-2xl md:text-3xl text-islamic-gold mb-0.5 sm:mb-1">
-            {event.nameArabic}
-          </h3>
-          <p className="text-base sm:text-lg font-semibold text-foreground mb-0.5 sm:mb-1">
-            {event.nameThai}
-          </p>
-          <p className="text-xs sm:text-sm text-muted-foreground mb-4 sm:mb-6">
-            {event.hijriDay} {monthName.thai}
-          </p>
-
-          {/* Countdown */}
-          <div className="grid grid-cols-4 gap-2 sm:gap-3 md:gap-6 w-full max-w-xs">
-            <TimeUnit value={timeLeft.days} label="วัน" />
-            <div className="flex items-start justify-center pt-2 sm:pt-3">
-              <span className={cn("text-xl sm:text-2xl md:text-4xl font-bold bg-gradient-to-br bg-clip-text text-transparent", event.gradient)}>:</span>
-            </div>
-            <TimeUnit value={timeLeft.hours} label="ชม." />
-            <TimeUnit value={timeLeft.minutes} label="นาที" />
-          </div>
-
-          {/* Seconds pulse */}
-          <div className="mt-3 sm:mt-4 flex items-center gap-1.5 sm:gap-2">
-            <div className={cn(
-              "w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full animate-pulse bg-gradient-to-r",
-              event.gradient
-            )} />
-            <span className="text-xs sm:text-sm text-muted-foreground">
-              {mounted ? timeLeft.seconds : '--'} วินาที
-            </span>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
+    <div className="flex flex-row items-baseline justify-center gap-4 text-center">
+      <div className="flex flex-col">
+        <span className="text-3xl font-bold tabular-nums text-foreground">{mounted ? timeLeft.days : '--'}</span>
+        <span className="text-xs text-muted-foreground uppercase tracking-wider">วัน</span>
+      </div>
+      <span className="text-3xl font-bold text-muted-foreground/30 self-start">:</span>
+      <div className="flex flex-col">
+        <span className="text-3xl font-bold tabular-nums text-foreground">{mounted ? timeLeft.hours : '--'}</span>
+        <span className="text-xs text-muted-foreground uppercase tracking-wider">ชม.</span>
+      </div>
+      <span className="text-3xl font-bold text-muted-foreground/30 self-start">:</span>
+      <div className="flex flex-col">
+        <span className="text-3xl font-bold tabular-nums text-foreground">{mounted ? timeLeft.minutes : '--'}</span>
+        <span className="text-xs text-muted-foreground uppercase tracking-wider">นาที</span>
+      </div>
+      <span className="text-3xl font-bold text-muted-foreground/30 self-start">:</span>
+      <div className="flex flex-col">
+        <span className="text-3xl font-bold tabular-nums text-foreground">{mounted ? timeLeft.seconds : '--'}</span>
+        <span className="text-xs text-muted-foreground uppercase tracking-wider">วินาที</span>
+      </div>
+    </div>
   );
 }
 
@@ -205,7 +178,25 @@ export function CountdownSection() {
               className="animate-slide-up"
               style={{ animationDelay: `${index * 0.15}s` }}
             >
-              <CountdownTimer event={event} />
+              <Card className="rounded-xl border border-border shadow-sm hover:shadow-md transition-all duration-300 bg-card overflow-hidden h-full">
+                <CardContent className="p-8 flex flex-col items-center justify-center text-center space-y-4">
+                  <h3 className="font-arabic text-3xl font-bold text-islamic-gold">
+                    {event.nameArabic}
+                  </h3>
+                  <div className="space-y-1">
+                    <p className="text-lg font-medium text-foreground">
+                      {event.nameThai}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {event.hijriDay} {hijriMonths[event.hijriMonth - 1].thai}
+                    </p>
+                  </div>
+                  
+                  <div className="w-full pt-4 border-t border-border/50">
+                    <CountdownTimer event={event} />
+                  </div>
+                </CardContent>
+              </Card>
             </div>
           ))}
         </div>
